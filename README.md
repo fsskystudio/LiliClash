@@ -11,7 +11,7 @@
 
 <br>
 
-### ⬇️ [下载最新版](https://github.com/fsskystudio/LiliClash/releases/latest) · [直接下载 APK](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.8/lili-clash.apk)
+### ⬇️ [下载最新版](https://github.com/fsskystudio/LiliClash/releases/latest) · [直接下载 APK](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.9/lili-clash.apk)
 
 </div>
 
@@ -21,15 +21,15 @@
 
 | 项目 | 详情 |
 | --- | --- |
-| 当前版本 | **v0.9.8**（2026-12-19 发布） |
-| 安装包 | `lili-clash.apk` · 约 51 MB（50.3 MiB） |
+| 当前版本 | **v0.9.9**（2026-12-20 发布） |
+| 安装包 | `lili-clash.apk` · 约 51 MB（50.4 MiB · 52,796,072 字节） |
 | 处理器架构 | arm64-v8a |
 | 系统版本 | Android 7.0 及以上 |
 | 费用 | 免费 |
 
 ## 🚀 下载与安装
 
-1. 前往 [Releases 最新版](https://github.com/fsskystudio/LiliClash/releases/latest)，或直接下载 [`lili-clash.apk`](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.8/lili-clash.apk)
+1. 前往 [Releases 最新版](https://github.com/fsskystudio/LiliClash/releases/latest)，或直接下载 [`lili-clash.apk`](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.9/lili-clash.apk)
 2. 打开安装包，按系统提示允许「安装未知来源应用」并完成安装
 3. 在 App 内添加订阅链接（也可以扫码导入），回到首页点击连接按钮
 4. 首次连接时，在系统弹窗中授予 VPN 权限即可
@@ -40,16 +40,25 @@
 > 旧版安装包使用了不同的签名，直接覆盖安装会失败。请先按以下步骤迁移：
 > 1. 打开旧版，进入 **我的 → 配置包导出**，备份订阅配置
 > 2. 卸载旧版
-> 3. 安装 v0.9.8，然后导入刚才的备份
+> 3. 安装 v0.9.9，然后导入刚才的备份
 >
 > 从 v0.9.8 开始签名固定，之后的版本都可以直接覆盖更新。
+
+## ✨ 本版更新（v0.9.9）
+
+- **全新磨砂玻璃视觉与「狸色」主题**：珠光冷雾磨砂玻璃风格，主页与「我的」页焕新（动态头像光环、状态胶囊、仪表盘与 2×2 Bento 快捷磁贴）；新增 10 款「狸色」主题与实时试色卡，支持浅色 / 深色 / 自动、纯黑 OLED 模式及悬浮 / 固定底栏
+- **全新「加速与分流」能力**：防 UDP/QUIC 限速、连接 / 切网自动测速选最优、大流量 CDN 直连分流、订阅覆写开关 + Redir-Host 真实 IP 模式
+- **稳定性与细节修复**：链式代理环检测与有效性校验、可信 Wi-Fi 防抢开关、局域网共享权限与 `tun0` 排除、通知小图标、检查更新节流提示、报错抽屉精准归类、顶栏与仪表盘对齐修复，以及 `--beta` 独立共存测试版构建
 
 ## ✨ 功能概览
 
 | 功能 | 说明 |
 | --- | --- |
+| **磨砂玻璃界面** | 珠光冷雾磨砂玻璃风格，动态头像光环、状态胶囊与 2×2 Bento 快捷磁贴 |
+| **狸色主题** | 10 款「狸色」主题预设与实时试色卡、自定义取色；浅色 / 深色 / 自动、纯黑 OLED、悬浮 / 固定底栏 |
+| **加速与分流** | 防 UDP/QUIC 限速、连接 / 切网自动测速选最优、大流量 CDN 直连分流 |
+| **订阅覆写** | 自己的分流规则与 DNS 设置会合并进订阅，更新订阅时不会被覆盖；可随时开关覆写，或切换 Redir-Host 真实 IP 模式 |
 | **分应用代理** | 内置 40 个国内常用应用（微信、支付宝、美团、网银、国服游戏等）黑名单，默认直连不绕代理 |
-| **订阅覆写** | 自己的分流规则与 DNS 设置会合并进订阅，更新订阅时不会被覆盖 |
 | **智能选路** | 支持并发拨号、自动挑选低延迟节点与 fake-ip 解析 |
 | **一键测速** | 批量测试全部节点延迟，并自动切换到当前最快节点 |
 | **桌面小组件** | 在桌面直接查看状态、一键开关；通知栏快捷开关同样可用 |
@@ -57,15 +66,14 @@
 | **节点收藏** | 常用节点可标星置顶，订阅更新后收藏仍然保留 |
 | **局域网共享** | 手机开启代理，同一网络下的平板、电脑填入手机 IP 与端口即可共用 |
 | **断网急救** | 网络异常时一键断开旧连接、清除 DNS 缓存并重启内核 |
-| **双色主题** | 纯白与纯黑两套主题，切换时带过渡动画 |
 | **动态头像** | 首页角色随作息变化，吃早餐、喝可乐、睡觉都有不同状态 |
 
 ## 🔐 文件校验
 
-当前版本 **v0.9.8** 的 `lili-clash.apk`：
+当前版本 **v0.9.9** 的 `lili-clash.apk`：
 
 ```text
-SHA-256: d61641fa96dcdc0512759e20fc5c2f5c877467fd2b870cb0a40f8de727fcbefa
+SHA-256: da5acc0b06662d1fe4e69603a80b16b5b9cf9c84b9fa1c2c6fdfd7b428ce6a05
 ```
 
 校验命令：
