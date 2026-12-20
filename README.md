@@ -1,71 +1,103 @@
-# 狸哩clash（LiliClash）
+<div align="center">
 
-给狸哩做的安卓代理客户端，装上就能用，国内 App 不走代理。
+# LiliClash · 狸哩clash
 
-## ⬇️ 下载
+**简洁、顺手的 Android Clash 客户端 —— 安装即用，国内应用默认直连。**
 
-### **[点这里下载最新版 APK](https://github.com/fsskystudio/LiliClash/releases/latest)**
+[![Latest Release](https://img.shields.io/github/v/release/fsskystudio/LiliClash?style=for-the-badge&label=Latest%20Release&color=3b82f6)](https://github.com/fsskystudio/LiliClash/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B%20%C2%B7%20arm64-3ddc84?style=for-the-badge&logo=android&logoColor=white)](#-系统要求)
+[![Price](https://img.shields.io/badge/Price-Free-22c55e?style=for-the-badge)](#-系统要求)
+[![License](https://img.shields.io/badge/License-GPL--3.0-8b5cf6?style=for-the-badge)](https://github.com/fsskystudio/LiliClash)
 
-| 项目 | 信息 |
+<br>
+
+### ⬇️ [下载最新版](https://github.com/fsskystudio/LiliClash/releases/latest) · [直接下载 APK](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.8/lili-clash.apk)
+
+</div>
+
+---
+
+## 📦 系统要求
+
+| 项目 | 详情 |
 | --- | --- |
-| 当前版本 | v0.9.8 |
-| 更新日期 | 2026-12-19 |
-| 安装包大小 | 约 51 MB（50.3 MiB） |
-| 系统要求 | Android 7.0 及以上，arm64（arm64-v8a） |
-| 价格 | 免费 |
-| 官方下载页 | <https://lili.fsskystudio.com/clash.html> |
+| 当前版本 | **v0.9.8**（2026-12-19 发布） |
+| 安装包 | `lili-clash.apk` · 约 51 MB（50.3 MiB） |
+| 处理器架构 | arm64-v8a |
+| 系统版本 | Android 7.0 及以上 |
+| 费用 | 免费 |
 
-> 所有版本及安装包都在 [Releases](https://github.com/fsskystudio/LiliClash/releases) 页面，每次发布都会附上该版本的 SHA-256 校验值。
+## 🚀 下载与安装
 
-### 当前版本 v0.9.8 校验
+1. 前往 [Releases 最新版](https://github.com/fsskystudio/LiliClash/releases/latest)，或直接下载 [`lili-clash.apk`](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.8/lili-clash.apk)
+2. 打开安装包，按系统提示允许「安装未知来源应用」并完成安装
+3. 在 App 内添加订阅链接（也可以扫码导入），回到首页点击连接按钮
+4. 首次连接时，在系统弹窗中授予 VPN 权限即可
 
-安装包文件名：`lili-clash.apk`
+> [!WARNING]
+> **旧版本无法覆盖升级（2026-12-19 之前的版本）**
+>
+> 旧版安装包使用了不同的签名，直接覆盖安装会失败。请先按以下步骤迁移：
+> 1. 打开旧版，进入 **我的 → 配置包导出**，备份订阅配置
+> 2. 卸载旧版
+> 3. 安装 v0.9.8，然后导入刚才的备份
+>
+> 从 v0.9.8 开始签名固定，之后的版本都可以直接覆盖更新。
 
+## ✨ 功能概览
+
+| 功能 | 说明 |
+| --- | --- |
+| **分应用代理** | 内置 40 个国内常用应用（微信、支付宝、美团、网银、国服游戏等）黑名单，默认直连不绕代理 |
+| **订阅覆写** | 自己的分流规则与 DNS 设置会合并进订阅，更新订阅时不会被覆盖 |
+| **智能选路** | 支持并发拨号、自动挑选低延迟节点与 fake-ip 解析 |
+| **一键测速** | 批量测试全部节点延迟，并自动切换到当前最快节点 |
+| **桌面小组件** | 在桌面直接查看状态、一键开关；通知栏快捷开关同样可用 |
+| **扫码导入** | 扫描二维码即可添加订阅，省去复制粘贴链接 |
+| **节点收藏** | 常用节点可标星置顶，订阅更新后收藏仍然保留 |
+| **局域网共享** | 手机开启代理，同一网络下的平板、电脑填入手机 IP 与端口即可共用 |
+| **断网急救** | 网络异常时一键断开旧连接、清除 DNS 缓存并重启内核 |
+| **双色主题** | 纯白与纯黑两套主题，切换时带过渡动画 |
+| **动态头像** | 首页角色随作息变化，吃早餐、喝可乐、睡觉都有不同状态 |
+
+## 🔐 文件校验
+
+当前版本 **v0.9.8** 的 `lili-clash.apk`：
+
+```text
+SHA-256: d61641fa96dcdc0512759e20fc5c2f5c877467fd2b870cb0a40f8de727fcbefa
 ```
-SHA-256  d61641fa96dcdc0512759e20fc5c2f5c877467fd2b870cb0a40f8de727fcbefa
+
+校验命令：
+
+```bash
+# Linux / macOS
+sha256sum lili-clash.apk
 ```
 
-## 功能亮点
+```powershell
+# Windows PowerShell
+Get-FileHash .\lili-clash.apk -Algorithm SHA256
+```
 
-- **分应用黑名单**：预置 40 个国内 App，微信、支付宝、美团、网银、国服游戏默认不走代理，省电不卡
-- **订阅覆写**：自己的规则和 DNS 设置合并进订阅，更新订阅不会冲掉
-- **速度辅助**：并发拨号、自动选低延迟节点、fake-ip 解析，少等一会儿是一会儿
-- **测速选优**：一键测全部节点，自动切最快的那个
-- **桌面小组件**：桌面上看状态、点一下开关，不用进 App；通知栏也有快捷开关
-- **扫码导入**：扫二维码加订阅，不用复制链接
-- **节点收藏**：常用节点星标置顶，订阅更新不丢
-- **局域网共享**：手机开代理，平板电脑填手机 IP 和端口跟着走
-- **断网急救**：假死没网点一下——断旧连接、清 DNS、重启内核
-- **纯白 / 纯黑双主题**：两个纯色主题，主题切换有动画，深色模式护眼
-- **动态头像**：首页狸哩按作息动，吃早饭、喝可乐、睡觉都看得见
+校验结果应与上面的 SHA-256 完全一致。每个版本的校验值也会写在对应的 Release 说明里。
 
-## 安装说明
+## ℹ️ 关于 LiliClash
 
-1. 点上面的下载按钮，下载安装包（`lili-clash.apk`）
-2. 打开下载好的文件，系统提示时允许「未知来源」安装
-3. 装好后添加你的订阅链接，点首页大按钮连接
-4. 第一次连接时系统会问 VPN 权限，点允许
+> [!NOTE]
+> LiliClash（狸哩clash）是 FS sky 为狸哩打造的免费 Android 代理客户端，基于 [FlClash](https://github.com/chen08209/FlClash) 二次开发，使用 Concord 内核。配置格式与 Clash Meta / Mihomo 一脉相承，主流的机场订阅可以直接导入使用。
 
-### ⚠️ 旧版用户注意
-
-**2026-12-19 之前的旧版签名不同，不能直接覆盖安装。**
-
-请先在旧版里打开「我的 → 配置包导出」备份订阅，再卸载旧版，装好新版后导入备份，订阅和设置都在。**从这一版起签名固定，以后更新可以直接覆盖安装。**
-
-## 关于狸哩clash
-
-狸哩clash（LiliClash，也有人搜 lili clash、狸哩 clash）是 FS sky 给狸哩（Feiyu）做的免费安卓 Clash 客户端。它基于 [FlClash](https://github.com/chen08209/FlClash) 的底子，内核是 Concord，配置格式和 Clash Meta、Mihomo 一脉相承，机场的节点订阅拿来就能用。
-
-它是安卓上的代理客户端，可以作为 Clash for Android、ClashMetaForAndroid（CMFA）的替代选择，也适合在找 flclash 替代、clash meta 替代的人。
-
-界面是纯白主题和纯黑主题两个纯色主题，主题切换带动画。
-
-## 相关链接
-
-- 官方下载页：<https://lili.fsskystudio.com/clash.html>
+- 可作为 Clash for Android、ClashMetaForAndroid（CMFA）的替代选择
+- 官方页面：<https://lili.fsskystudio.com/clash.html>
 - 作者 X：[@Love_Tifa_01](https://x.com/Love_Tifa_01)
-- 问题反馈：<https://github.com/fsskystudio/LiliClash/issues>
+- 问题反馈：[GitHub Issues](https://github.com/fsskystudio/LiliClash/issues)
 
-## 开源许可
+## 📄 许可
 
 本项目基于 FlClash 二次开发，遵循 GPL-3.0 开源许可。
+
+<div align="center">
+
+**如果 LiliClash 对你有帮助，欢迎点个 ⭐ Star**
+
+</div>
