@@ -11,7 +11,7 @@
 
 <br>
 
-### ⬇️ [下载最新版](https://github.com/fsskystudio/LiliClash/releases/latest) · [直接下载 APK](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.9/lili-clash.apk)
+### ⬇️ [下载最新版](https://github.com/fsskystudio/LiliClash/releases/latest) · [安卓 APK](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.9/lili-clash.apk) · [Windows 安装包](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.9/lili-clash-windows-amd64-setup.exe) · [Windows 免安装版](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.9/lili-clash-windows-amd64.zip)
 
 </div>
 
@@ -43,6 +43,13 @@
 > 3. 安装 v0.9.9，然后导入刚才的备份
 >
 > 从 v0.9.8 开始签名固定，之后的版本都可以直接覆盖更新。
+
+### 🪟 Windows 桌面版
+
+适用 Windows 10 / 11（64 位），与安卓版同一个 v0.9.9 Release：
+
+- **安装版（推荐）**：[`lili-clash-windows-amd64-setup.exe`](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.9/lili-clash-windows-amd64-setup.exe)（约 40 MB）—— 运行安装向导，按提示完成安装（需要管理员权限）
+- **免安装版**：[`lili-clash-windows-amd64.zip`](https://github.com/fsskystudio/LiliClash/releases/download/v0.9.9/lili-clash-windows-amd64.zip)（约 57 MB）—— 解压后运行 `LiliClash.exe`
 
 ## ✨ 本版更新（v0.9.9）
 
@@ -76,6 +83,13 @@
 SHA-256: da5acc0b06662d1fe4e69603a80b16b5b9cf9c84b9fa1c2c6fdfd7b428ce6a05
 ```
 
+Windows 版 **v0.9.9**：
+
+```text
+SHA-256 (lili-clash-windows-amd64-setup.exe): 6fc0a709e20d4699916cb7a61c2da7f133fa04e98fbe585c7c9e0a7738683677
+SHA-256 (lili-clash-windows-amd64.zip):        6a5f1625ff27e7bb099a02d6b4395aeb9a977c4656d2ed51c4a99e331239891f
+```
+
 校验命令：
 
 ```bash
@@ -86,6 +100,7 @@ sha256sum lili-clash.apk
 ```powershell
 # Windows PowerShell
 Get-FileHash .\lili-clash.apk -Algorithm SHA256
+Get-FileHash .\lili-clash-windows-amd64-setup.exe -Algorithm SHA256
 ```
 
 校验结果应与上面的 SHA-256 完全一致。每个版本的校验值也会写在对应的 Release 说明里。
