@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lili_widget_bg">#000000</color>
+    <color name="lili_widget_border">#FFFFFF</color>
+    <color name="lili_widget_text">#FFFFFF</color>
+    <color name="lili_widget_muted">#FFFFFF</color>
+</resources>

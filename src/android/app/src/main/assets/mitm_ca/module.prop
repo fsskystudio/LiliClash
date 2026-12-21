@@ -1,0 +1,6 @@
+id=flclash_mitm_ca
+name=狸哩clash MITM CA
+version=1
+versionCode=1
+author=狸哩clash
+description=Adds 狸哩clash's MITM certificate to the system's trusted CAs.

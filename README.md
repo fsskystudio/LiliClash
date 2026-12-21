@@ -104,6 +104,16 @@ Get-FileHash .\lili-clash.apk -Algorithm SHA256
 
 本项目基于 FlClash 二次开发，遵循 GPL-3.0 开源许可。
 
+## ☕ 赞赏支持
+
+<div align="center">
+
+<img src="docs/donate-qr.png" width="180" alt="赞赏支持狸哩" />
+
+感谢你支持狸哩，让狸哩陪伴更久远
+
+</div>
+
 <div align="center">
 
 **如果 LiliClash 对你有帮助，欢迎点个 ⭐ Star**

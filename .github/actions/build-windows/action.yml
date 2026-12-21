@@ -1,0 +1,110 @@
+# 狸哩clash Windows 桌面版构建逻辑（复合 Action）。
+# 由仓库根 .github/workflows/build-windows.yml 调用：
+#   - push 到任意分支 / 手动 workflow_dispatch：构建并把产物作为 Actions artifact 上传；
+#   - push 形如 v* 的 tag：额外把 zip 与安装版 exe 挂到同名 GitHub Release。
+#
+# 工具链版本与上游 FlClash CI 保持一致：
+#   Flutter 3.50.3（Windows 桌面需要 native assets 构建钩子；master 通道的 action
+#   会克隆对应 tag 的 SDK，避免 stable 归档在 Windows runner 上的解压问题）、
+#   Go 1.27.3（concord/crates/tsnet 的 go.mod 钉死精确版本）、
+#   Rust 由 rust-toolchain.toml 自动安装（concord 1.100.0、rust_api 1.99.0）、
+#   NASM + LLVM（BoringSSL x64 汇编与 bindgen）、Inno Setup 6（安装版 exe）。
+name: build-windows
+description: Build LiliClash Windows x64 portable zip and Inno Setup installer.
+runs:
+  using: composite
+  steps:
+    - name: Enable git long paths (Windows)
+      shell: pwsh
+      run: git config --global core.longpaths true
+
+    - name: Setup Rust cache
+      uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: |
+          src/concord
+          src/services/helper
+          src/plugins/rust_api/rust
+        cache-directories: src/.dart_tool/hooks_runner
+
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        channel: master
+        flutter-version: ${{ env.FLUTTER_VERSION }}
+        cache: true
+
+    - name: Setup Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: ${{ env.GO_VERSION }}
+        cache: true
+        cache-dependency-path: src/concord/crates/tsnet/go/go.sum
+
+    # BoringSSL 的 x86_64 汇编需要 NASM；bindgen 需要 LLVM 的 libclang。
+    - name: Install NASM and set LIBCLANG_PATH
+      shell: pwsh
+      run: |
+        choco install nasm --no-progress -y | Out-Null
+        Add-Content -Path $env:GITHUB_PATH -Value 'C:\Program Files\NASM'
+        Add-Content -Path $env:GITHUB_ENV -Value 'LIBCLANG_PATH=C:\Program Files\LLVM\bin'
+
+    # tsnet 的 cgo 在 Windows x64 上需要 MinGW-w64 的 gcc；runner 自带就不装。
+    - name: Ensure MinGW gcc for cgo (tsnet)
+      shell: pwsh
+      run: |
+        $gcc = Get-Command gcc -ErrorAction SilentlyContinue
+        if ($gcc) {
+          Write-Host "gcc: $($gcc.Source)"
+          exit 0
+        }
+        choco install mingw --no-progress -y | Out-Null
+        if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
+          throw 'MinGW gcc is not on PATH after choco install mingw'
+        }
+
+    - name: Install Inno Setup 6
+      shell: pwsh
+      run: |
+        choco install innosetup --no-progress -y | Out-Null
+        $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+        if (-not (Test-Path $iscc)) {
+          throw 'Inno Setup 6 (ISCC.exe) not found after install'
+        }
+        Add-Content -Path $env:GITHUB_ENV -Value 'INNO_SETUP_PATH=C:\Program Files (x86)\Inno Setup 6'
+
+    - name: Verify installer branding assets
+      shell: pwsh
+      run: |
+        $assets = @(
+          'src\windows\packaging\exe\wizard_banner.bmp',
+          'src\windows\packaging\exe\wizard_small.bmp'
+        )
+        $missing = $assets | Where-Object { -not (Test-Path $_) }
+        if ($missing) {
+          throw "Installer branding assets missing: $($missing -join ', ')"
+        }
+
+    - name: Build Windows release (zip + installer)
+      shell: pwsh
+      run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./build-windows.ps1 -Installer
+
+    - name: Upload Windows artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: lili-clash-windows-amd64
+        path: |
+          src/dist/lili-clash-windows-amd64.zip
+          src/dist/lili-clash-windows-amd64-setup.exe
+        if-no-files-found: error
+        overwrite: true
+
+    - name: Attach artifacts to GitHub Release (tags only)
+      if: startsWith(github.ref, 'refs/tags/v')
+      uses: softprops/action-gh-release@v2
+      with:
+        files: |
+          src/dist/lili-clash-windows-amd64.zip
+          src/dist/lili-clash-windows-amd64-setup.exe
+        fail_on_unmatched_files: true
+        prerelease: ${{ contains(github.ref_name, '-') }}

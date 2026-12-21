@@ -1,0 +1,10 @@
+script_template: inno_setup.iss
+app_id: 728B3532-C74B-4870-9068-BE70FE12A3E6
+app_name: LiliClash
+publisher: FS sky
+publisher_url: https://github.com/fsskystudio/LiliClash
+display_name: 狸哩clash
+executable_name: LiliClash.exe
+setup_icon_file: windows\runner\resources\app_icon.ico
+wizard_image_file: windows\packaging\exe\wizard_banner.bmp
+wizard_small_image_file: windows\packaging\exe\wizard_small.bmp

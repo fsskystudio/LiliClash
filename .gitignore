@@ -1,0 +1,5 @@
+# 签名密钥与本地签名配置（不要公开）
+*.keystore
+*.jks
+key.properties
+local.properties
